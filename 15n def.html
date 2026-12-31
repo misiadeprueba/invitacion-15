@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis 15 Años — Luz Agustina</title>
+
+  <meta property="og:title" content="Mis 15 Años — Luz Agustina" />
+  <meta property="og:description" content="30 de enero · 21:30 hrs · Salón Alvarez (Buenos Aires 302, Salta Capital). Confirmá asistencia por WhatsApp." />
+  <meta property="og:image" content="https://TU-DOMINIO.com/invitacion-luz-poster.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #580b19;
+      --burgundy-deep: #36050e;
+      --gold: #d4a638;
+      --gold-bright: #f4dc95;
+      --cream: #fff7e6;
+      --bg-entrada:   url("./fondos/entrada.webp");
+      --bg-escaleras: url("./fondos/escaleras.webp");
+      --bg-galeria:   url("./fondos/galeria.webp");
+      --bg-salon:     url("./fondos/salon.webp");
+      --bg-balcon:    url("./fondos/balcon.webp");
+      --bg-rosa:      url("./fondos/rosa-campana.webp");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(212, 166, 56, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(158, 27, 50, 0.22), transparent 45%),
+        #1e0d09;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: var(--burgundy-deep);
+      border: 2px solid rgba(244, 220, 149, 0.85);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sobre inicial */
+    .envelope-splash {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      padding: 24px;
+      background: radial-gradient(circle at top, #fffaf0, #e6cfa6 78%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    .envelope-splash.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .petals-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .petal {
+      position: absolute; top: -12%; width: 24px; height: 16px;
+      border-radius: 80% 0 80% 50%;
+      background: linear-gradient(135deg, #de3753, #740d21);
+      animation: petalFall var(--dur, 5s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translate3d(var(--drift, 45px), 108vh, 0) rotate(320deg); opacity: 0; }
+    }
+    .envelope-stage { position: relative; z-index: 2; width: min(320px, 84vw); height: 210px; perspective: 950px; cursor: pointer; }
+    .envelope-body {
+      position: relative; width: 100%; height: 100%; border-radius: 16px;
+      background: linear-gradient(160deg, #9e1b32, var(--burgundy-deep));
+      border: 2px solid var(--gold-bright); overflow: hidden;
+    }
+    .envelope-body::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(32deg, rgba(0, 0, 0, 0.18) 50%, transparent 50%),
+        linear-gradient(-32deg, rgba(0, 0, 0, 0.18) 50%, transparent 50%);
+    }
+    .envelope-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 118px; transform-origin: top center;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #bd2540, #760d20);
+      border-top: 2px solid var(--gold-bright);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); z-index: 3;
+    }
+    .envelope-splash.opening .envelope-flap { transform: rotateX(175deg); }
+    .wax-seal {
+      position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 66px; height: 66px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0bd, var(--gold) 68%, #7d570b);
+      border: 2px solid var(--cream); color: #490d19;
+      font-family: 'Great Vibes', cursive; font-size: 38px;
+      display: grid; place-items: center; z-index: 4;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .envelope-splash.opening .wax-seal { transform: translateX(-50%) scale(0.35); opacity: 0; }
+    .splash-caption { position: relative; z-index: 2; text-align: center; }
+    .splash-caption p { font-family: 'Great Vibes', cursive; font-size: 44px; color: #8c152b; }
+
+    .top-bar {
+      background: linear-gradient(90deg, #4b0915, #2f1a0d);
+      border-bottom: 1px solid rgba(244, 220, 149, 0.65);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; color: var(--gold-bright);
+    }
+    .chip-btn {
+      border: 1px solid var(--gold-bright); background: var(--cream); color: #3a2414;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: 11px;
+    }
+
+    /* Contorno de arabescos dorados en cada sección */
+    section {
+      position: relative;
+      padding: 34px 18px;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      border: 18px solid transparent;
+      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f4dc95' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='5' width='110' height='110' rx='10' stroke='%23d4a638' stroke-width='1.4'/%3E%3Cpath d='M18 18 C32 10, 44 18, 40 30 C36 40, 22 36, 26 24'/%3E%3Cpath d='M102 18 C88 10, 76 18, 80 30 C84 40, 98 36, 94 24'/%3E%3Cpath d='M18 102 C32 110, 44 102, 40 90 C36 80, 22 84, 26 96'/%3E%3Cpath d='M102 102 C88 110, 76 102, 80 90 C84 80, 98 84, 94 96'/%3E%3Cpath d='M46 12 Q60 24 74 12 M46 108 Q60 96 74 108 M12 46 Q24 60 12 74 M108 46 Q96 60 108 74'/%3E%3Ccircle cx='60' cy='12' r='2.5' fill='%23f4dc95'/%3E%3Ccircle cx='60' cy='108' r='2.5' fill='%23f4dc95'/%3E%3Ccircle cx='12' cy='60' r='2.5' fill='%23f4dc95'/%3E%3Ccircle cx='108' cy='60' r='2.5' fill='%23f4dc95'/%3E%3C/g%3E%3C/svg%3E");
+      border-image-slice: 36 fill;
+      border-image-repeat: round;
+      box-shadow: inset 0 0 0 1px rgba(244, 220, 149, 0.35);
+    }
+    section::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--veil, linear-gradient(180deg, rgba(28, 8, 12, 0.45), rgba(20, 8, 6, 0.68)));
+    }
+    section > * { position: relative; z-index: 1; }
+
+    .sec-portada { background-image: var(--bg-entrada); padding-top: 18px; --veil: linear-gradient(180deg, rgba(25, 10, 8, 0.2), rgba(38, 8, 14, 0.72)); }
+    .sec-fecha   { background-image: var(--bg-escaleras); --veil: linear-gradient(180deg, rgba(45, 12, 18, 0.55), rgba(24, 8, 10, 0.72)); }
+    .sec-galeria { background-image: var(--bg-galeria); --veil: linear-gradient(180deg, rgba(35, 22, 10, 0.52), rgba(22, 14, 8, 0.72)); }
+    .sec-lugares { background-image: var(--bg-salon); --veil: linear-gradient(180deg, rgba(34, 14, 24, 0.56), rgba(22, 8, 12, 0.74)); }
+    .sec-cierre  { background-image: var(--bg-rosa), var(--bg-balcon); --veil: linear-gradient(180deg, rgba(46, 10, 18, 0.52), rgba(18, 5, 8, 0.82)); }
+
+    .poster-top {
+      width: 100%; border-radius: 20px;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      display: block;
+    }
+
+    /* Marco de arabescos dorados en cada bloque */
+    .arabesque-card {
+      position: relative;
+      margin-top: 16px;
+      padding: 22px 18px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(96, 14, 29, 0.9), rgba(54, 5, 14, 0.94));
+      border: 1.5px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 3px rgba(244, 220, 149, 0.22),
+        0 14px 30px rgba(0, 0, 0, 0.42);
+    }
+    .arabesque-card::before,
+    .arabesque-card::after {
+      content: "❖ ── ✦ ── ❖";
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+      opacity: 0.9;
+    }
+    .arabesque-card::before { margin-bottom: 10px; }
+    .arabesque-card::after  { margin-top: 12px; }
+
+    h2 {
+      font-family: 'Cinzel', serif; font-size: 17px; letter-spacing: 2px;
+      color: var(--gold-bright); margin-bottom: 8px;
+    }
+    p { font-size: 19px; line-height: 1.4; }
+    .muted { font-size: 16px; font-style: italic; color: rgba(255, 247, 230, 0.86); }
+
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .cd-box {
+      background: rgba(28, 4, 9, 0.72);
+      border: 1px solid var(--gold-bright);
+      border-radius: 10px; padding: 10px 4px;
+    }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 25px; font-weight: 700; color: var(--gold-bright); }
+    .cd-lbl { font-size: 10px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--cream); }
+
+    /* Carrusel */
+    .carousel-wrap {
+      position: relative; margin-top: 12px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid var(--gold-bright); touch-action: pan-y;
+    }
+    .carousel-track { display: flex; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .carousel-slide { min-width: 100%; aspect-ratio: 4 / 5; background: #2c0b12; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--gold-bright); background: rgba(88, 11, 25, 0.82); color: var(--cream); font-size: 20px; cursor: pointer;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+    .carousel-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--gold-bright); background: transparent; cursor: pointer; }
+    .carousel-dot.active { background: var(--gold-bright); transform: scale(1.2); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 12px;
+      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--gold-bright);
+      background: linear-gradient(180deg, #e7c265, #a97b19); color: #2b0910;
+      text-decoration: none; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 1.2px; cursor: pointer;
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #9e1b32, #580b19);
+      color: var(--gold-bright);
+    }
+
+    .song-row { display: flex; gap: 8px; margin-top: 10px; }
+    .song-input {
+      flex: 1; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--gold); background: rgba(255, 247, 230, 0.95);
+      color: #36190d; font-family: 'Cormorant Garamond', serif; font-size: 17px;
+    }
+
+    .closing-script {
+      font-family: 'Great Vibes', cursive; font-size: 46px;
+      color: var(--gold-bright); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+      margin-top: 18px;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 4, 7, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 350px; background: var(--burgundy);
+      border: 2px solid var(--gold-bright); border-radius: 18px; padding: 22px; text-align: center;
+    }
+    .copy-feedback { margin-top: 8px; font-size: 15px; color: var(--gold-bright); min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="envelope-splash" id="envelopeSplash" aria-label="Abrir invitación">
+    <div class="petals-layer" id="petalsLayer"></div>
+    <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Abrir sobre">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">15</div>
+      <div class="envelope-body"></div>
+    </div>
+    <div class="splash-caption">
+      <p>Luz Agustina</p>
+      <button class="btn btn-wa" type="button" id="openEnvelopeBtn">Abrir invitación</button>
+    </div>
+  </div>
+
+  <main class="phone-frame">
+    <div class="top-bar">
+      <span>Luz Agustina · 30 de enero</span>
+      <button class="chip-btn" type="button" id="musicBtn" aria-pressed="false">♪ Música</button>
+    </div>
+
+    <!-- 1. Portada con el póster principal arriba de todo -->
+    <section class="sec-portada">
+      <img class="poster-top" src="./invitacion-luz-poster.jpg" alt="Mis 15 Años — Luz Agustina" decoding="async" />
+
+      <!-- 2. Fecha y contador con marco de arabescos -->
+      <div class="arabesque-card">
+        <h2>Fecha: 30 de enero — 21:30 hrs</h2>
+        <div class="countdown" aria-live="polite">
+          <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Días</div></div>
+          <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Minutos</div></div>
+          <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Segundos</div></div>
+        </div>
+        <p class="muted" style="margin-top:10px;">Por favor, ser puntual</p>
+        <button class="btn" type="button" id="addCalBtn">Agendar en calendario</button>
+      </div>
+    </section>
+
+    <!-- 3. Galería en carrusel -->
+    <section class="sec-galeria">
+      <div class="arabesque-card">
+        <h2>Un vistazo a mi sesión</h2>
+        <div class="carousel-wrap" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide"><img src="./fotos/foto1.webp" alt="Luz Agustina 1" loading="lazy" decoding="async" /></div>
+            <div class="carousel-slide"><img src="./fotos/foto2.webp" alt="Luz Agustina 2" loading="lazy" decoding="async" /></div>
+            <div class="carousel-slide"><img src="./fotos/foto3.webp" alt="Luz Agustina 3" loading="lazy" decoding="async" /></div>
+            <div class="carousel-slide"><img src="./fotos/foto4.webp" alt="Luz Agustina 4" loading="lazy" decoding="async" /></div>
+          </div>
+          <button class="carousel-btn prev" type="button" id="prevSlide" aria-label="Anterior">‹</button>
+          <button class="carousel-btn next" type="button" id="nextSlide" aria-label="Siguiente">›</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- 4. Lugar y vestimenta -->
+    <section class="sec-lugares">
+      <div class="arabesque-card">
+        <h2>Lugar del evento</h2>
+        <p><strong>Salón Alvarez</strong></p>
+        <p class="muted">Buenos Aires 302, Salta Capital</p>
+        <a class="btn" href="https://maps.google.com/?q=Buenos+Aires+302,+Salta,+Argentina" target="_blank" rel="noopener">Ver Ubicación</a>
+      </div>
+
+      <div class="arabesque-card">
+        <h2>Vestimenta: Elegante sport</h2>
+        <p><strong>NO IR DE AMARILLO</strong></p>
+        <p class="muted">(es el color de la quinceañera)</p>
+      </div>
+    </section>
+
+    <!-- 5. Regalos, música y confirmación -->
+    <section class="sec-cierre">
+      <div class="arabesque-card">
+        <h2>Lluvia de Sobres &amp; Confirmación</h2>
+        <p class="muted">Alias: <strong style="color:var(--gold-bright);">LUZ.AGUSTINA.15</strong></p>
+        <button class="btn" type="button" id="openGift">Ver / Copiar Alias</button>
+        <br />
+        <p class="muted" style="margin-top:14px;">Confirmar asistencia al <strong>3875479480</strong></p>
+        <a class="btn btn-wa" href="https://wa.me/5493875479480?text=Hola!%20Confirmo%20asistencia%20a%20los%2015%20de%20Luz%20Agustina%20para%20el%2030%20de%20enero." target="_blank" rel="noopener">
+          Confirmar por WhatsApp
+        </a>
+        <form class="song-row" id="songForm">
+          <input class="song-input" type="text" id="songInput" placeholder="Sugerí una canción..." required />
+          <button class="btn" type="submit" style="margin-top:0;">Enviar</button>
+        </form>
+      </div>
+
+      <div class="closing-script">¡Te esperamos!</div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="giftModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Lluvia de Sobres</h2>
+      <p class="muted" style="margin-top:8px;">Alias: <strong id="aliasValue" style="color:var(--gold-bright);">LUZ.AGUSTINA.15</strong></p>
+      <button class="btn" type="button" id="copyAliasBtn">Copiar alias</button>
+      <div class="copy-feedback" id="copyFeedback"></div>
+      <button class="btn btn-wa" type="button" id="closeGift">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const petalsLayer = document.getElementById("petalsLayer");
+    const petalCount = window.innerWidth < 480 ? 14 : 22;
+    for (let i = 0; i < petalCount; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.setProperty("--dur", `${4.2 + Math.random() * 3.8}s`);
+      p.style.setProperty("--delay", `${Math.random() * 3}s`);
+      p.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+      petalsLayer.appendChild(p);
+    }
+
+    const splash = document.getElementById("envelopeSplash");
+    let opened = false;
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      splash.classList.add("opening");
+      setTimeout(() => { splash.classList.add("fade-out"); petalsLayer.innerHTML = ""; }, 820);
+    }
+    const stage = document.getElementById("envelopeStage");
+    stage.addEventListener("click", openEnvelope);
+    stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); } });
+    document.getElementById("openEnvelopeBtn").addEventListener("click", openEnvelope);
+
+    let audioCtx = null, musicInterval = null, musicOn = false;
+    const musicBtn = document.getElementById("musicBtn");
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 1.9);
+    }
+    musicBtn.addEventListener("click", () => {
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46];
+      let idx = 0;
+      if (!musicOn) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        musicOn = true; musicBtn.setAttribute("aria-pressed", "true"); musicBtn.textContent = "❚❚ Música";
+        playChime(notes[0]);
+        musicInterval = setInterval(() => { idx = (idx + 1) % notes.length; playChime(notes[idx]); }, 1400);
+      } else {
+        musicOn = false; musicBtn.setAttribute("aria-pressed", "false"); musicBtn.textContent = "♪ Música";
+        clearInterval(musicInterval);
+      }
+    });
+
+    const track = document.getElementById("carouselTrack");
+    const slides = Array.from(track.children);
+    const dotsWrap = document.getElementById("carouselDots");
+    let cur = 0;
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = `carousel-dot${i === 0 ? " active" : ""}`;
+      b.setAttribute("aria-label", `Foto ${i + 1}`);
+      b.addEventListener("click", () => goSlide(i));
+      dotsWrap.appendChild(b);
+    });
+    const dots = Array.from(dotsWrap.children);
+    function goSlide(i) {
+      cur = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === cur));
+    }
+    document.getElementById("prevSlide").addEventListener("click", () => goSlide(cur - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goSlide(cur + 1));
+    let tx = 0;
+    const car = document.getElementById("carousel");
+    car.addEventListener("touchstart", (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+    car.addEventListener("touchend", (e) => {
+      const dx = tx - e.changedTouches[0].screenX;
+      if (Math.abs(dx) > 40) goSlide(dx > 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+
+    const targetDate = new Date("2027-01-30T21:30:00-03:00").getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+    function tick() {
+      const diff = targetDate - Date.now();
+      document.getElementById("d").textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById("h").textContent = pad(Math.floor((diff / 3600000) % 24));
+      document.getElementById("m").textContent = pad(Math.floor((diff / 60000) % 60));
+      document.getElementById("s").textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+    tick(); setInterval(tick, 1000);
+
+    document.getElementById("addCalBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+        "SUMMARY:Mis 15 Años — Luz Agustina",
+        "DTSTART:20270131T003000Z", "DTEND:20270131T073000Z",
+        "LOCATION:Salón Alvarez, Buenos Aires 302, Salta Capital",
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "15-luz-agustina.ics"; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("songForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = document.getElementById("songInput").value.trim();
+      if (!s) return;
+      window.open(`https://wa.me/5493875479480?text=${encodeURIComponent("Hola! Sugiero esta canción para los 15 de Luz Agustina: " + s)}`, "_blank", "noopener");
+    });
+
+    const modal = document.getElementById("giftModal"), fb = document.getElementById("copyFeedback");
+    document.getElementById("openGift").addEventListener("click", () => { fb.textContent = ""; modal.classList.add("open"); });
+    document.getElementById("closeGift").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+    document.getElementById("copyAliasBtn").addEventListener("click", async () => {
+      const alias = document.getElementById("aliasValue").textContent.trim();
+      try { await navigator.clipboard.writeText(alias); fb.textContent = "Alias copiado."; }
+      catch { fb.textContent = `Copiá: ${alias}`; }
+    });
+  </script>
+</body>
+</html>
